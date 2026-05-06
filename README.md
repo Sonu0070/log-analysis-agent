@@ -23,7 +23,8 @@ I wanted to explore how an agent-inspired workflow can help make security logs e
 
 ## Live demo
 
-Live demo will be published with GitHub Pages after the first push.
+- Live demo: https://sonu0070.github.io/log-analysis-agent/
+- GitHub: https://github.com/Sonu0070/log-analysis-agent
 
 ## Local run
 
