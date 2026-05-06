@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log Analysis Agent</title>
+  <meta
+    name="description"
+    content="A browser-based log analysis assistant that turns raw security logs into readable incident clues."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="background-grid" aria-hidden="true"></div>
+  <main class="page-shell">
+    <section class="hero">
+      <p class="eyebrow">Security Workflow Prototype</p>
+      <h1>Log Analysis Agent</h1>
+      <p class="hero-copy">
+        A lightweight browser-based log triage tool that reads raw security logs,
+        highlights suspicious patterns, and converts noisy event streams into
+        clearer incident clues.
+      </p>
+      <div class="hero-chips">
+        <span>Security Monitoring</span>
+        <span>Log Triage</span>
+        <span>Agent-Inspired Workflow</span>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="panel input-panel">
+        <div class="panel-header">
+          <div>
+            <p class="panel-label">Input</p>
+            <h2>Paste Logs</h2>
+          </div>
+          <div class="actions">
+            <button id="load-sample" class="ghost-button" type="button">Load Sample</button>
+            <button id="clear-logs" class="ghost-button" type="button">Clear</button>
+          </div>
+        </div>
+        <textarea id="log-input" spellcheck="false" aria-label="Security log input"></textarea>
+        <div class="toolbar">
+          <button id="analyze-logs" class="primary-button" type="button">Analyze Logs</button>
+          <button id="copy-report" class="secondary-button" type="button">Copy Report</button>
+        </div>
+      </div>
+
+      <div class="panel output-panel">
+        <div class="panel-header">
+          <div>
+            <p class="panel-label">Output</p>
+            <h2>Incident Summary</h2>
+          </div>
+          <span id="status-badge" class="status-badge">Ready</span>
+        </div>
+
+        <div id="summary-cards" class="summary-cards"></div>
+
+        <div class="analysis-grid">
+          <section class="analysis-block">
+            <h3>Key Findings</h3>
+            <div id="key-findings" class="stack-list empty-state">
+              Load sample logs or paste your own log stream to start analysis.
+            </div>
+          </section>
+
+          <section class="analysis-block">
+            <h3>Suspicious IPs</h3>
+            <div id="ip-insights" class="stack-list empty-state">
+              Suspicious source IPs will appear here.
+            </div>
+          </section>
+
+          <section class="analysis-block">
+            <h3>Event Timeline</h3>
+            <div id="timeline" class="timeline empty-state">
+              Timeline highlights will appear here after analysis.
+            </div>
+          </section>
+
+          <section class="analysis-block">
+            <h3>Recommended Actions</h3>
+            <div id="recommendations" class="stack-list empty-state">
+              Recommended actions will appear here after analysis.
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
